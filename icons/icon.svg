@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5EA"/>
+      <stop offset="100%" stop-color="#F7E5D0"/>
+    </linearGradient>
+    <radialGradient id="redBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7875"/>
+      <stop offset="60%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#A81E1E"/>
+    </radialGradient>
+    <radialGradient id="blueBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="60%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <radialGradient id="amberBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <circle cx="48" cy="60" r="28" fill="url(#redBall)"/>
+  <circle cx="84" cy="48" r="22" fill="url(#blueBall)"/>
+  <circle cx="76" cy="84" r="19" fill="url(#amberBall)"/>
+  <text x="48" y="68" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#fff">8</text>
+  <text x="84" y="55" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#fff">6</text>
+  <text x="76" y="90" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#fff">9</text>
+</svg>

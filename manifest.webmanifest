@@ -1,0 +1,17 @@
+{
+  "name": "天天彩韵 · 双色球 & 大乐透",
+  "short_name": "天天彩韵",
+  "description": "双色球与大乐透每日开奖数据、冷热走势分析与趣味选号工具",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

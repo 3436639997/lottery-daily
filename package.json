@@ -1,0 +1,15 @@
+{
+  "name": "lottery-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "天天彩韵 · 双色球 & 大乐透每日数据与趣味选号（纯静态网页 + 自动更新）",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
