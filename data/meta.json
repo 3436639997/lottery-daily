@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T11:39:10.304Z",
-  "beijingUpdatedAt": "2026-12-28 19:39:10",
+  "updatedAt": "2026-12-28T11:40:04.031Z",
+  "beijingUpdatedAt": "2026-12-28 19:40:04",
   "ssq": {
     "latestIssue": "2026149",
     "latestDate": "2026-12-27",
@@ -12,7 +12,7 @@
     "count": 200
   },
   "sources": {
-    "ssq": "live",
-    "dlt": "live"
+    "ssq": "cached",
+    "dlt": "cached"
   }
 }
