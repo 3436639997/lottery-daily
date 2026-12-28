@@ -28,25 +28,30 @@ async function main() {
   const existingDLT = await readJsonSafe(dltPath, []);
 
   console.log("Fetching latest SSQ (双色球) & DLT (大乐透) draw data...");
-  const { ssq, dlt, meta, errors } = await fetchAllLotteryData({
+  const { ssq, dlt, meta, errors, fallbackNotes } = await fetchAllLotteryData({
     pages: 2,
     existingSSQ,
     existingDLT,
     maxKeep: 200,
   });
 
-  if (errors.ssq) console.warn(`[SSQ] Live fetch failed (${errors.ssq}), using ${ssq.length} cached draws.`);
-  if (errors.dlt) console.warn(`[DLT] Live fetch failed (${errors.dlt}), using ${dlt.length} cached draws.`);
+  if (fallbackNotes.ssq) console.log(`[SSQ] Fallback used (${fallbackNotes.ssq})`);
+  if (fallbackNotes.dlt) console.log(`[DLT] Fallback used (${fallbackNotes.dlt})`);
+  if (errors.ssq) console.warn(`[SSQ] All live sources failed (${errors.ssq}), keeping ${ssq.length} cached draws.`);
+  if (errors.dlt) console.warn(`[DLT] All live sources failed (${errors.dlt}), keeping ${dlt.length} cached draws.`);
 
-  if (!ssq.length && !dlt.length) {
-    console.error("Failed to fetch both SSQ and DLT and no cached data exists.");
+  const ssqUpdated = meta.sources.ssq !== "cached";
+  const dltUpdated = meta.sources.dlt !== "cached";
+
+  if (!ssqUpdated && !dltUpdated) {
+    console.error("All live sources failed for both SSQ and DLT. Leaving data/ and data/meta.json untouched.");
     process.exit(1);
   }
 
-  if (ssq.length) {
+  if (ssqUpdated && ssq.length) {
     await writeFile(ssqPath, JSON.stringify(ssq, null, 2) + "\n", "utf8");
   }
-  if (dlt.length) {
+  if (dltUpdated && dlt.length) {
     await writeFile(dltPath, JSON.stringify(dlt, null, 2) + "\n", "utf8");
   }
   await writeFile(metaPath, JSON.stringify(meta, null, 2) + "\n", "utf8");

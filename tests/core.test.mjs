@@ -14,6 +14,11 @@ import {
   generatePicks,
   matchTicketAgainstDraw,
 } from "../js/predictor.js";
+import {
+  mergeDraws,
+  normalizeHuiniaoItem,
+  normalizeSinaItem,
+} from "../scripts/lib/fetcher.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -211,4 +216,78 @@ test("matchTicketAgainstDraw reports exact hits and prizes", () => {
   assert.equal(dltHit.backHitCount, 2);
   assert.equal(dltHit.isWin, true);
   assert.equal(dltHit.prizeLabel, "七等奖(5元)");
+});
+
+test("fetcher normalizers handle Sina and Huiniao payloads and mergeDraws is non-destructive", () => {
+  const sinaSsq = normalizeSinaItem("ssq", {
+    issueNo: "2026149",
+    openTime: "2026-12-27 21:15:00",
+    redResults: ["27", "02", "19", "06", "24", "17"],
+    blueResults: ["12"],
+    saleMoney: "415619752",
+    poolMoney: "1380099608",
+    prize1Detail: "共10注，北京2注",
+    prizeList: [
+      { prizeDesc: "一等奖", prizeCount: "10", prizeMoney: "7543526" },
+      { prizeDesc: "二等奖", prizeCount: "123", prizeMoney: "258488" },
+    ],
+  });
+  assert.deepEqual(sinaSsq.front, [2, 6, 17, 19, 24, 27]);
+  assert.deepEqual(sinaSsq.back, [12]);
+  assert.equal(sinaSsq.pool, 1380099608);
+  assert.equal(sinaSsq.firstPrizeCount, 10);
+  assert.equal(sinaSsq.regionNote, "共10注，北京2注");
+
+  const sinaDlt = normalizeSinaItem("dlt", {
+    issueNo: "26148",
+    openTime: "2026-12-26 21:25:00",
+    redResults: ["33", "04", "28", "10", "23"],
+    blueResults: ["09", "04"],
+    saleMoney: "312511233",
+    poolMoney: "721956904.53",
+    prizeList: [
+      { prizeDesc: "一等奖", prizeCount: "13", prizeMoney: "5617977" },
+      { prizeDesc: "追加一等奖", prizeCount: "6", prizeMoney: "4494382" },
+    ],
+  });
+  assert.deepEqual(sinaDlt.front, [4, 10, 23, 28, 33]);
+  assert.deepEqual(sinaDlt.back, [4, 9]);
+  assert.equal(sinaDlt.firstPrizeExtraCount, 6);
+  assert.equal(sinaDlt.firstPrizeExtraMoney, 4494382);
+
+  const huiniaoSsq = normalizeHuiniaoItem("ssq", {
+    code: "2026149",
+    day: "2026-12-27",
+    one: "02",
+    two: "06",
+    three: "17",
+    four: "19",
+    five: "24",
+    six: "27",
+    seven: "12",
+  });
+  assert.deepEqual(huiniaoSsq.front, [2, 6, 17, 19, 24, 27]);
+  assert.deepEqual(huiniaoSsq.back, [12]);
+
+  const huiniaoDlt = normalizeHuiniaoItem("dlt", {
+    code: "26148",
+    day: "2026-12-26",
+    one: "04",
+    two: "10",
+    three: "23",
+    four: "28",
+    five: "33",
+    six: "04",
+    seven: "09",
+  });
+  assert.deepEqual(huiniaoDlt.front, [4, 10, 23, 28, 33]);
+  assert.deepEqual(huiniaoDlt.back, [4, 9]);
+
+  // mergeDraws must keep rich existing pool/sales/prizes when fresh only has numbers
+  const merged = mergeDraws([huiniaoSsq], [sinaSsq], 200);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].pool, 1380099608);
+  assert.equal(merged[0].sales, 415619752);
+  assert.equal(merged[0].prizes.length, 2);
+  assert.equal(merged[0].regionNote, "共10注，北京2注");
 });
