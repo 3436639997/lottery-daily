@@ -1,5 +1,72 @@
 [
   {
+    "issue": "26150",
+    "date": "2026-12-30",
+    "week": "三",
+    "front": [
+      2,
+      5,
+      23,
+      32,
+      35
+    ],
+    "back": [
+      8,
+      9
+    ],
+    "sales": 307206563,
+    "pool": 770571096.3,
+    "prizes": [
+      {
+        "level": "一等奖",
+        "count": 7,
+        "money": 7506641
+      },
+      {
+        "level": "二等奖",
+        "count": 80,
+        "money": 223392
+      },
+      {
+        "level": "追加二等奖",
+        "count": 8,
+        "money": 178714
+      },
+      {
+        "level": "三等奖",
+        "count": 753,
+        "money": 5000
+      },
+      {
+        "level": "四等奖",
+        "count": 13341,
+        "money": 300
+      },
+      {
+        "level": "五等奖",
+        "count": 47914,
+        "money": 150
+      },
+      {
+        "level": "六等奖",
+        "count": 671027,
+        "money": 15
+      },
+      {
+        "level": "七等奖",
+        "count": 7555793,
+        "money": 5
+      }
+    ],
+    "firstPrizeCount": 7,
+    "firstPrizeMoney": 7506641,
+    "secondPrizeCount": 80,
+    "secondPrizeMoney": 223392,
+    "firstPrizeExtraCount": 0,
+    "firstPrizeExtraMoney": 0,
+    "regionNote": "江苏(基本1注)、浙江(基本2注)、山东(基本1注)、广东(基本1注)、重庆(基本1注)、贵州(基本1注)"
+  },
+  {
     "issue": "26149",
     "date": "2026-12-28",
     "week": "一",
@@ -15375,88 +15442,6 @@
     "secondPrizeMoney": 91574,
     "firstPrizeExtraCount": 2,
     "firstPrizeExtraMoney": 6591740,
-    "regionNote": ""
-  },
-  {
-    "issue": "25100",
-    "date": "2025-09-01",
-    "week": "一",
-    "front": [
-      26,
-      28,
-      32,
-      34,
-      35
-    ],
-    "back": [
-      2,
-      7
-    ],
-    "sales": 313027593,
-    "pool": 1140476606.54,
-    "prizes": [
-      {
-        "level": "一等奖",
-        "count": 2,
-        "money": 10000000
-      },
-      {
-        "level": "一等奖(追加)",
-        "count": 0,
-        "money": -1
-      },
-      {
-        "level": "二等奖",
-        "count": 82,
-        "money": 208143
-      },
-      {
-        "level": "二等奖(追加)",
-        "count": 18,
-        "money": 166514
-      },
-      {
-        "level": "三等奖",
-        "count": 268,
-        "money": 10000
-      },
-      {
-        "level": "四等奖",
-        "count": 635,
-        "money": 3000
-      },
-      {
-        "level": "五等奖",
-        "count": 13779,
-        "money": 300
-      },
-      {
-        "level": "六等奖",
-        "count": 21677,
-        "money": 200
-      },
-      {
-        "level": "七等奖",
-        "count": 34258,
-        "money": 100
-      },
-      {
-        "level": "八等奖",
-        "count": 641613,
-        "money": 15
-      },
-      {
-        "level": "九等奖",
-        "count": 7214941,
-        "money": 5
-      }
-    ],
-    "firstPrizeCount": 2,
-    "firstPrizeMoney": 10000000,
-    "secondPrizeCount": 82,
-    "secondPrizeMoney": 208143,
-    "firstPrizeExtraCount": 0,
-    "firstPrizeExtraMoney": -1,
     "regionNote": ""
   }
 ]
